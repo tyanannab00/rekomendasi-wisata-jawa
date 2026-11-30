@@ -1,0 +1,17 @@
+qid,kota,query,relevan_place_id,catatan
+Q01,Bandung,kulineran,268;334;220;241;314;331;231,kafe/resto/pasar kuliner di deskripsi
+Q02,Bandung,ngopi sambil lihat pemandangan,301;268;314;241;266,kafe dengan view
+Q03,Bandung,tempat romantis buat pacaran,321;268;314;224;241;332;270,parafrase tanpa kata kunci
+Q04,Bandung,yang adem dan sepi buat healing,219;245;315;289;298;274;292;316;273,parafrase tanpa kata kunci
+Q05,Bandung,air terjun,289;317;292;246;316;273;242;263;315;275,curug
+Q06,Bandung,wisata edukasi sains buat anak,287;245;324;326;240,parafrase sebagian
+Q07,Jakarta,tempat belajar sejarah buat anak,18;59;63;24;2;17;64;1;74,museum/situs sejarah
+Q08,Jakarta,belanja di mall,35;80;81,mal saja (pasar tidak dihitung)
+Q09,Jakarta,pantai,56;14;11;10;13;46;12,pantai + pulau berpantai
+Q10,Yogyakarta,main air sama keluarga,183;203;140;157,waterpark + bendung + pantai keluarga
+Q11,Yogyakarta,pantai buat lihat sunset,168;197;200;201;155;198;188;187;194;189;172;195;180;177,semua pantai
+Q12,Yogyakarta,candi,121;170;179;193;171,candi peninggalan sejarah
+Q13,Semarang,masjid bersejarah,380;358,semua masjid Semarang di dataset
+Q14,Semarang,bangunan kolonial,375;338;352;353;354,kawasan/bangunan era kolonial
+Q15,Surabaya,belanja,402;405,dataset Surabaya hanya punya sedikit tempat belanja
+Q16,Surabaya,taman kota buat jalan sore,395;436;434;407;397;432;401;398;394;399,taman kota

@@ -26,7 +26,16 @@ _siapkan_model()
 # peneliti tetap bisa membukanya lewat URL ...?peneliti=1
 import os
 
-_show_analisis = os.getenv("SHOW_ANALISIS", "1") == "1" or st.query_params.get("peneliti") == "1"
+def _flag_analisis():
+    try:
+        v = st.secrets.get("SHOW_ANALISIS", None)
+    except Exception:
+        v = None
+    if v is None:
+        v = os.getenv("SHOW_ANALISIS", "0")  # default deploy: disembunyikan
+    return str(v).strip().strip('"') == "1"
+
+_show_analisis = _flag_analisis() or st.query_params.get("peneliti") == "1"
 _pages = [st.Page("views/wisatawan.py", title="Cari Wisata", icon=":material/travel_explore:", default=True)]
 if _show_analisis:
     _pages.append(st.Page("views/analisis.py", title="Mode Analisis", icon=":material/analytics:"))

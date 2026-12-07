@@ -35,10 +35,16 @@ def _flag_analisis():
         v = os.getenv("SHOW_ANALISIS", "0")  # default deploy: disembunyikan
     return str(v).strip().strip('"') == "1"
 
-_show_analisis = _flag_analisis() or st.query_params.get("peneliti") == "1"
+# Simpan akses peneliti di session_state: saat pindah halaman, Streamlit menghapus query param,
+# sehingga tanpa ini halaman Mode Analisis hilang dan pengguna dilempar ke halaman utama.
+if st.query_params.get("peneliti") == "1":
+    st.session_state["peneliti"] = True
+_show_analisis = _flag_analisis() or st.session_state.get("peneliti", False)
+if st.session_state.get("peneliti", False):
+    st.query_params["peneliti"] = "1"  # tetap ada di URL agar reload/bagikan tautan tidak kehilangan akses
 _pages = [st.Page("views/wisatawan.py", title="Cari Wisata", icon=":material/travel_explore:", default=True)]
 if _show_analisis:
-    _pages.append(st.Page("views/analisis.py", title="Mode Analisis", icon=":material/analytics:"))
+    _pages.append(st.Page("views/analisis.py", title="Mode Analisis", icon=":material/analytics:", url_path="analisis"))
 nav = st.navigation(_pages, position="top" if len(_pages) > 1 else "hidden")
 nav.run()
 
